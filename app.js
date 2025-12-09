@@ -70,7 +70,7 @@ class DescriptionGenerator {
             const pastedData = e.clipboardData.getData('text');
 
             // Check if it's multi-line (Excel-like paste)
-            const lines = pastedData.split('\\n').filter(line => line.trim());
+            const lines = pastedData.split('\n').filter(line => line.trim());
 
             if (lines.length > 1) {
                 // Multi-row paste
@@ -78,12 +78,14 @@ class DescriptionGenerator {
 
                 lines.forEach((line, index) => {
                     const rowIndex = currentRowIndex + index;
+                    // Take only the first column if pasting from Excel with multiple columns
+                    const firstColumn = line.split('\t')[0].trim();
 
                     if (rowIndex < this.tableBody.children.length) {
                         const input = this.tableBody.children[rowIndex].querySelector('.description-input');
-                        input.value = line.trim();
+                        input.value = firstColumn;
                     } else {
-                        this.addRow(line.trim());
+                        this.addRow(firstColumn);
                     }
                 });
             } else {
