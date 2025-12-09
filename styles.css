@@ -1,0 +1,222 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans', sans-serif;
+    background: #f5f5f5;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+}
+
+.generate-btn {
+    display: block;
+    margin: 0 auto 30px;
+    padding: 12px 40px;
+    background: black;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.generate-btn:hover {
+    transform: scale(1.02);
+}
+
+.generate-btn:active {
+    transform: scale(0.98);
+}
+
+.generate-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.table-container {
+    overflow-x: auto;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #f8f8f8;
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 2px solid #e0e0e0;
+    position: sticky;
+    top: 0;
+}
+
+.column-header {
+    width: 45%;
+}
+
+.actions-header {
+    width: 10%;
+    text-align: center;
+}
+
+td {
+    padding: 0;
+    border-bottom: 1px solid #e0e0e0;
+    vertical-align: top;
+}
+
+.cell-input {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px;
+    border: none;
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 14px;
+    resize: vertical;
+    background: transparent;
+}
+
+.cell-input:focus {
+    outline: 2px solid black;
+    background: #fafafa;
+}
+
+.result-cell {
+    background: #f9f9f9;
+}
+
+.result-content {
+    padding: 12px;
+    white-space: pre-wrap;
+    min-height: 100px;
+    color: #333;
+    line-height: 1.6;
+}
+
+.result-content.empty {
+    color: #999;
+    font-style: italic;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 8px 12px;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+}
+
+.delete-btn:hover {
+    opacity: 1;
+    color: #d32f2f;
+}
+
+.add-row-btn {
+    margin-top: 20px;
+    padding: 10px 24px;
+    background: white;
+    border: 2px dashed #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    color: #666;
+    transition: all 0.2s;
+}
+
+.add-row-btn:hover {
+    border-color: black;
+    color: black;
+}
+
+.copy-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+    transition: transform 0.1s;
+}
+
+.copy-btn:hover {
+    transform: scale(1.1);
+}
+
+.copy-btn:active {
+    transform: scale(0.9);
+}
+
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.loading-overlay.hidden {
+    display: none;
+}
+
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.loading-overlay p {
+    color: white;
+    margin-top: 20px;
+    font-size: 16px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        padding: 15px;
+    }
+    
+    .column-header {
+        font-size: 12px;
+    }
+    
+    .cell-input {
+        font-size: 13px;
+    }
+}
+
