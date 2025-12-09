@@ -151,7 +151,9 @@ Reglas:
 - Enfócate en características que impulsen la compra
 - Cada bullet point debe empezar con "• "
 - Sé conciso pero impactante
-- Optimiza para conversión de ventas`
+- Optimiza para conversión de ventas
+- NO incluyas ningún texto introductorio, saludos, o frases como "Aquí tienes" o similares
+- Responde ÚNICAMENTE con los bullet points de la descripción del producto`
                 },
                 {
                     role: 'user',
@@ -173,7 +175,7 @@ ${description}`
 
         for (let i = 0; i < inputs.length; i++) {
             const description = inputs[i].value.trim();
-            const result = results[i].classList.contains('empty') ? '' : results[i].textContent.trim().replace(/\n/g, ' ');
+            const result = results[i].classList.contains('empty') ? '' : results[i].textContent.trim();
 
             if (description || result) {
                 tsvContent += `${description}\t${result}\n`;
