@@ -172,7 +172,7 @@ ${description}`
         let tsvContent = '';
 
         for (let i = 0; i < inputs.length; i++) {
-            const description = inputs[i].value.trim().replace(/\n/g, ' ');
+            const description = inputs[i].value.trim();
             const result = results[i].classList.contains('empty') ? '' : results[i].textContent.trim().replace(/\n/g, ' ');
 
             if (description || result) {
