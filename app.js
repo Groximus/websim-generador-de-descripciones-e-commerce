@@ -178,7 +178,9 @@ ${description}`
             const result = results[i].classList.contains('empty') ? '' : results[i].textContent.trim();
 
             if (description || result) {
-                tsvContent += `${description}\t${result}\n`;
+                // Quote the result if it contains newlines to keep them within a single Excel cell
+                const quotedResult = result.includes('\n') ? `"${result.replace(/"/g, '""')}"` : result;
+                tsvContent += `${description}\t${quotedResult}\n`;
             }
         }
 
